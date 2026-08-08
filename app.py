@@ -66,7 +66,12 @@ with st.sidebar:
 # -----------------------------
 # Main Title
 # -----------------------------
-st.markdown("<h1>🌱 EcoHabit AI</h1>", unsafe_allow_html=True)
+st.image("ecohabit_logo.png", width=150)
+
+st.markdown(
+    "<h1 style='text-align:center;'>EcoHabit AI</h1>",
+    unsafe_allow_html=True
+)
 st.markdown(
     "<h3>AI Powered Eco Score Predictor 🌍</h3>",
     unsafe_allow_html=True

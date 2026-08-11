@@ -60,6 +60,7 @@ div.stButton > button {
 # -----------------------------
 with st.sidebar:
 
+    # Professional Homepage Header
     st.markdown(
         """
         <div style="text-align:center;">
@@ -88,9 +89,7 @@ with st.sidebar:
     st.write("✅ Statistics Dashboard")
 
     st.markdown("---")
-
     st.success("Made by Abi 💚")
-
 
 # -----------------------------
 # Main Title

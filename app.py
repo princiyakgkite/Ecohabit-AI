@@ -4,11 +4,13 @@ import joblib
 import os
 import matplotlib.pyplot as plt
 
+
 # -----------------------------
 # Load Model
 # -----------------------------
 model = joblib.load("eco_model.pkl")
 encoder = joblib.load("label_encoder.pkl")
+
 
 # -----------------------------
 # Page Configuration
@@ -20,6 +22,9 @@ st.set_page_config(
 )
 
 
+# -----------------------------
+# Custom CSS
+# -----------------------------
 st.markdown("""
 <style>
 .stApp {
@@ -49,19 +54,43 @@ div.stButton > button {
 </style>
 """, unsafe_allow_html=True)
 
+
 # -----------------------------
 # Sidebar
 # -----------------------------
 with st.sidebar:
-    st.title("🌱 EcoHabit AI")
-    st.write("AI Powered Eco Score Predictor")
+
+    st.markdown(
+        """
+        <div style="text-align:center;">
+            <h1 style="font-size:48px; margin-bottom:0;">
+                🌱 EcoHabit AI
+            </h1>
+
+            <h3 style="color:#2E7D32;">
+                Smarter Habits, Greener Future 🌍
+            </h3>
+
+            <p style="font-size:18px;">
+                AI-powered eco lifestyle analysis that helps you understand
+                your daily habits and make greener choices.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
     st.markdown("---")
+
     st.write("### Features")
     st.write("✅ Eco Score Prediction")
     st.write("✅ Prediction History")
     st.write("✅ Statistics Dashboard")
+
     st.markdown("---")
+
     st.success("Made by Abi 💚")
+
 
 # -----------------------------
 # Main Title
@@ -69,14 +98,18 @@ with st.sidebar:
 st.image("ecohabit_logo.png", width=150)
 
 st.markdown(
-    "<h1 style='text-align:center;'>EcoHabit AI</h1>",
+    "<h1 style='text-align:center;'>🌱 EcoHabit AI</h1>",
     unsafe_allow_html=True
 )
+
 st.markdown(
-    "<h3>AI Powered Eco Score Predictor 🌍</h3>",
+    "<h3 style='text-align:center;'>AI Powered Eco Score Predictor 🌍</h3>",
     unsafe_allow_html=True
 )
+
 st.markdown("---")
+
+
 # -----------------------------
 # User Inputs
 # -----------------------------
@@ -106,6 +139,7 @@ plastic = st.slider(
 
 st.markdown("---")
 
+
 # -----------------------------
 # Predict Button
 # -----------------------------
@@ -126,6 +160,7 @@ if st.button("🔍 Predict"):
 
     # Keep score between 0 and 100
     score = max(0, min(score, 100))
+
     # -----------------------------
     # Save Prediction History
     # -----------------------------
@@ -150,82 +185,159 @@ if st.button("🔍 Predict"):
             index=False
         )
 
+    # -----------------------------
     # Display Result
+    # -----------------------------
     st.success(f"Hello {name}! 👋")
 
-# -----------------------------
-# Display Result
-# -----------------------------
-    st.success(f"Hello {name}! 👋")
-    st.subheader(f"🌍 Your Eco Score: {score}/100")
+    # -----------------------------
+    # Professional Eco Score
+    # -----------------------------
+    st.markdown("---")
+
+    st.markdown("## 🌍 Your Eco Score")
+
+    st.markdown(
+        f"""
+        <div style="text-align:center;">
+            <h1 style="font-size:60px;">{score}/100</h1>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
     st.progress(score)
 
+    # -----------------------------
     # AI Tips
+    # -----------------------------
     if score >= 90:
-        st.success("🌱 Excellent! You are living an eco-friendly lifestyle!")
+        st.success(
+            "🌱 Excellent! You are living an eco-friendly lifestyle!"
+        )
+
     elif score >= 70:
-        st.info("😊 Good Job! Keep improving your eco habits.")
+        st.info(
+            "😊 Good Job! Keep improving your eco habits."
+        )
+
     elif score >= 50:
-        st.warning("⚠️ Average Eco Score. Try reducing electricity and plastic usage.")
+        st.warning(
+            "⚠️ Average Eco Score. Try reducing electricity and plastic usage."
+        )
+
     else:
-        st.error("🚨 Your Eco Score is low. Start adopting greener habits today!")
+        st.error(
+            "🚨 Your Eco Score is low. Start adopting greener habits today!"
+        )
 
-    st.balloons()
-    st.markdown("---")
-    st.subheader("📜 Prediction History")
 
-    if os.path.exists("user_history.csv"):
+# -----------------------------
+# Prediction History
+# -----------------------------
+st.markdown("---")
+st.subheader("📜 Prediction History")
 
-     history = pd.read_csv("user_history.csv")
+
+if os.path.exists("user_history.csv"):
+
+    history = pd.read_csv("user_history.csv")
 
     # Show History
-    st.dataframe(history, use_container_width=True)
+    st.dataframe(
+        history,
+        use_container_width=True
+    )
+
+    # Download History
     st.download_button(
-    label="📥 Download History (CSV)",
-    data=history.to_csv(index=False).encode("utf-8"),
-    file_name="EcoHabitAI_History.csv",
-    mime="text/csv"
-)
+        label="📥 Download History (CSV)",
+        data=history.to_csv(index=False).encode("utf-8"),
+        file_name="EcoHabitAI_History.csv",
+        mime="text/csv"
+    )
 
     st.markdown("---")
 
+    # -----------------------------
     # Statistics Dashboard
+    # -----------------------------
     st.subheader("📊 Statistics Dashboard")
 
     total_predictions = len(history)
-    average_score = round(history["EcoScore"].mean(), 2)
+    average_score = round(
+        history["EcoScore"].mean(), 2
+    )
     highest_score = history["EcoScore"].max()
     lowest_score = history["EcoScore"].min()
 
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric("👥 Total", total_predictions)
-    col2.metric("📈 Average", average_score)
-    col3.metric("🏆 Highest", highest_score)
-    col4.metric("📉 Lowest", lowest_score)
+    col1.metric(
+        "👥 Total",
+        total_predictions
+    )
+
+    col2.metric(
+        "📈 Average",
+        average_score
+    )
+
+    col3.metric(
+        "🏆 Highest",
+        highest_score
+    )
+
+    col4.metric(
+        "📉 Lowest",
+        lowest_score
+    )
 
     st.markdown("---")
+
+    # -----------------------------
+    # Eco Score Trend
+    # -----------------------------
     st.subheader("📈 Eco Score Trend")
 
     fig, ax = plt.subplots(figsize=(8, 4))
 
-    ax.plot(history["EcoScore"], marker="o", linewidth=2)
+    ax.plot(
+        history["EcoScore"],
+        marker="o",
+        linewidth=2
+    )
 
     ax.set_xlabel("Prediction Number")
     ax.set_ylabel("Eco Score")
     ax.set_title("Eco Score Trend")
 
     st.pyplot(fig)
-    st.markdown("---")
+
+else:
+
+    st.info("No prediction history available yet.")
+
+
+# -----------------------------
+# Clear Prediction History
+# -----------------------------
+st.markdown("---")
 
 if st.button("🗑️ Clear Prediction History"):
 
     if os.path.exists("user_history.csv"):
-        os.remove("user_history.csv")
-        st.success("Prediction history cleared successfully!")
-        st.rerun()
-    else:
-        st.info("No prediction history found.")
 
-else:
-    st.info("No prediction history available.")
+        os.remove("user_history.csv")
+
+        st.success(
+            "Prediction history cleared successfully!"
+        )
+
+        st.rerun()
+
+    else:
+
+        st.info(
+            "No prediction history found."
+        )

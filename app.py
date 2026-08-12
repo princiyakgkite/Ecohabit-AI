@@ -59,24 +59,18 @@ div.stButton > button {
 # -----------------------------
 with st.sidebar:
 
-    # Professional Homepage Header
     st.markdown(
-        """
-        <div style="text-align:center;">
-            <h1 style="font-size:48px; margin-bottom:0;">
-                🌱 EcoHabit AI
-            </h1>
+        "<h2 style='text-align:center;'>🌱 EcoHabit AI</h2>",
+        unsafe_allow_html=True
+    )
 
-            <h3 style="color:#2E7D32;">
-                Smarter Habits, Greener Future 🌍
-            </h3>
+    st.markdown(
+        "<h3 style='text-align:center; color:#2E7D32;'>Smarter Habits, Greener Future 🌍</h3>",
+        unsafe_allow_html=True
+    )
 
-            <p style="font-size:18px;">
-                AI-powered eco lifestyle analysis that helps you understand
-                your daily habits and make greener choices.
-            </p>
-        </div>
-        """,
+    st.markdown(
+        "<p style='text-align:center;'>AI-powered eco lifestyle analysis that helps you understand your daily habits and make greener choices.</p>",
         unsafe_allow_html=True
     )
 
